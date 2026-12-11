@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's For Dinner</title>
+
+  <link rel="stylesheet" href="./css/all.min.css">
+
+  <link rel="stylesheet" href="./css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/index.css">
+
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="bg-white border-bottom shadow-sm ">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+      <div class="d-flex align-items-center">
+        <div class="align-items-center justify-content-center brand-icon rounded-circle d-flex me-3 shadow">
+          <i class="fa-solid fa-utensils text-white fs-5"></i>
+        </div>
+        <div>
+          <h1 class="h5 fw-bold mb-0">What's For Dinner</h1>
+          <small class="text-secondary">Your daily meal inspiration</small>
+        </div>
+      </div>
+
+      <!-- Desktop icons -->
+      <div class="smallIcons d-md-flex align-items-center gap-4">
+        <a href="#" class="text-secondary fs-5"><i class="fa-solid fa-bookmark"></i></a>
+        <a href="#" class="text-secondary fs-5"><i class="fa-solid fa-clock-rotate-left"></i></a>
+        <a href="#" class="text-secondary fs-5"><i class="fa-solid fa-gear"></i></a>
+        <img src="images/Samsung Photography Masterclass – Fotografia Samsung.jpg" alt="Profile"
+          class="rounded-circle border border-2 border-warning" width="50" height="50">
+      </div>
+
+      <!-- Mobile toggler -->
+      <button class="btn btn-link text-secondary d-md-none fs-4 p-0" type="button" data-bs-toggle="collapse"
+        data-bs-target="#mobileMenu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <div class="collapse d-md-none" id="mobileMenu">
+      <div class="container pb-3 border-top pt-3">
+        <a href="#" class="d-block text-secondary mb-3 text-decoration-none"><i
+            class="fa-solid fa-bookmark me-2"></i>Saved Recipes</a>
+        <a href="#" class="d-block text-secondary mb-3 text-decoration-none"><i
+            class="fa-solid fa-clock-rotate-left me-2"></i>Recent</a>
+        <a href="#" class="d-block text-secondary mb-3 text-decoration-none"><i
+            class="fa-solid fa-gear me-2"></i>Settings</a>
+        <a href="#" class="d-block text-secondary text-decoration-none">
+          <img src="images/Samsung Photography Masterclass – Fotografia Samsung.jpg" alt="Profile"
+            class="rounded-circle me-2" width="35" height="35">Profile
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main card -->
+  <main class="container py-4">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="row g-0">
+
+        <!-- Image side part-->
+        <div class="col-lg-5 position-relative">
+          <img id="foodImage" class="position-absolute top-0 start-0 w-100 h-100 recipe-img" alt="food">
+
+          <span class="position-absolute top-0 start-0 m-3 badge bg-white text-dark rounded-pill px-3 py-2 shadow fs-6">
+            <i class="fa-solid fa-star text-warning me-1"></i>
+            <span id="ratingAverage"></span>
+            <span id="ratingQuantity" class="text-secondary small ms-1"></span>
+          </span>
+
+          <div class="position-absolute bottom-0 start-0 end-0 m-3 bg-white bg-opacity-95 rounded-4 p-3 shadow">
+            <div class="row text-center g-2">
+              <div class="col-4">
+                <i class="fa-solid fa-clock text-warning fs-5"></i>
+                <p class="small text-secondary mb-0">Prep Time</p>
+                <p class="fw-bold mb-0" id="prepTime"></p>
+              </div>
+              <div class="col-4">
+                <i class="fa-solid fa-fire-burner text-danger fs-5"></i>
+                <p class="small text-secondary mb-0">Cook Time</p>
+                <p class="fw-bold mb-0" id="cookTime"></p>
+              </div>
+              <div class="col-4">
+                <i class="fa-solid fa-users text-primary fs-5"></i>
+                <p class="small text-secondary mb-0">Servings</p>
+                <p class="fw-bold mb-0" id="servings"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details side part -->
+        <div class="col-lg-7 p-4 p-lg-5">
+
+          <div class="mb-3">
+            <span class="badge bg-success-subtle text-success rounded-pill me-2" id="difficulty"></span>
+            <span class="bg-primary-subtle text-primary rounded-pill badge " id="category"></span>
+          </div>
+          <h2 class="fw-bold mb-2" id="recipeName"></h2>
+          <p class="text-secondary mb-4" id="recipeDescription"></p>
+
+          <!-- Warning -->
+          <div class="alert alert-danger d-none" id="timeWarning">
+            <p class="fw-semibold mb-1"><i class="fa-solid fa-triangle-exclamation me-2"></i>Extended Preparation Time
+            </p>
+            <small>This recipe requires more than 45 minutes to prepare. Plan accordingly!</small>
+          </div>
+
+          <!-- Tabs -->
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active text-warning-emphasis" data-bs-toggle="tab"
+                data-bs-target="#ingredientsTab">
+                <i class="fa-solid fa-list-check me-1"></i>Ingredients
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link text-secondary" data-bs-toggle="tab" data-bs-target="#instructionsTab">
+                <i class="fa-solid fa-book-open me-1"></i>Instructions
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link text-secondary" data-bs-toggle="tab" data-bs-target="#nutritionTab">
+                <i class="fa-solid fa-chart-pie me-1"></i>Nutrition
+              </button>
+            </li>
+            <li class="nav-item">
+  <button class="nav-link text-secondary" data-bs-toggle="tab" data-bs-target="#tipsTab">
+    <i class="fa-solid fa-lightbulb me-1"></i>Chef's Tips
+  </button>
+</li>
+          </ul>
+
+          
+
+          <div class="tab-content">
+            <!-- Ingredients -->
+            <div class="tab-pane fade show active tab-scroll" id="ingredientsTab">
+              <ul class="list-unstyled mb-0" id="ingredientsList"></ul>
+            </div>
+
+            <!-- Instructions -->
+            <div class="tab-pane fade tab-scroll" id="instructionsTab">
+              <ol class="list-unstyled mb-0" id="instructionsList"></ol>
+            </div>
+
+            <!-- Nutrition -->
+            <div class="tab-pane fade tab-scroll" id="nutritionTab">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+                    <span><i class="fa-solid fa-fire text-warning me-2"></i>Calories</span>
+                    <strong id="calories"></strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+                    <span><i class="fa-solid fa-dumbbell text-primary me-2"></i>Protein</span>
+                    <strong id="protein"></strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+                    <span><i class="fa-solid fa-wheat-awn text-warning me-2"></i>Carbohydrates</span>
+                    <strong id="carbs"></strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+                    <span><i class="fa-solid fa-droplet text-danger me-2"></i>Fat</span>
+                    <strong id="fat"></strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+                    <span><i class="fa-solid fa-seedling text-success me-2"></i>Fiber</span>
+                    <strong id="fiber"></strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="d-flex justify-content-between align-items-center bg-light rounded-3 p-3">
+                    <span><i class="fa-solid fa-cube text-danger me-2"></i>Sodium</span>
+                    <strong id="sodium"></strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tips -->
+            <div class="tab-pane fade tab-scroll" id="tipsTab">
+              <div id="tipsList"></div>
+            </div>
+          </div>
+
+          <!-- Try another -->
+          <div class="border-top mt-4 pt-4">
+            <button id="tryAnotherBtn" class="btn btn-gradient btn-lg rounded-3 shadow">
+              <i class="fa-solid fa-rotate me-2"></i>Try Another Recipe
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/bootstrap.bundle.min.js"></script>
+  <script src="./js/index.js"></script>
+</body>
+
+</html>
